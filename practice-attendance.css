@@ -1,0 +1,19 @@
+.attendance h1 { font-size: clamp(2.8rem, 8vw, 5.3rem); overflow-wrap: anywhere; }
+.attendance h2 { font-size: clamp(2rem, 5vw, 3rem); }
+.attendance #attendance-message:empty { display: none; }
+.attendance #attendance-message:not(:empty) { border-left: 3px solid var(--gold); padding: .5rem .75rem; background: #14243a; }
+.attendance-date, .attendance-fields { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1rem; }
+.attendance-date label, .attendance-fields label { margin-block: .5rem; }
+.attendance-date .video-actions { margin-bottom: .5rem; }
+.attendance-fields label { flex: 1 1 13rem; }
+.attendance-nav { justify-content: space-between; margin-bottom: 1rem; }
+.attendance .btn { min-height: 44px; }
+.attendance #attendance-records { overflow-x: auto; }
+.attendance table { width: 100%; border-collapse: collapse; background: #14243a; }
+.attendance td, .attendance th { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid #425d80; }
+.attendance th { min-width: 5rem; color: var(--gold); }
+.attendance td:first-child { min-width: 8rem; overflow-wrap: anywhere; }
+.attendance td button { min-height: 44px; padding: .25rem .5rem; color: var(--white); background: transparent; border: 1px solid #6482a6; }
+@media (max-width: 520px) {
+  .attendance.wrap { width: calc(100% - 32px); }
+}
