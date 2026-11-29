@@ -137,7 +137,7 @@
   .rain-hero-photo img { aspect-ratio: 16 / 8; }
 }
 
-.rain-drill-jump { margin: 14px 0 0; }
+.rain-drill-jump { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; }
 .rain-drill-jump a { color: var(--gold); text-underline-offset: .18em; }
 
 .rain-drill-bank {
@@ -176,3 +176,13 @@
 @media (max-width: 720px) {
   .rain-drill-grid { grid-template-columns: 1fr; }
 }
+
+.rain-stretch-list { max-width: 660px; }
+.rain-stretch iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 10px 0;
+  border: 0;
+}
+.rain-stretch a { color: var(--gold); text-underline-offset: .18em; }

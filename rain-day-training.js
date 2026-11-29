@@ -1,3 +1,11 @@
+document.querySelectorAll('.rain-stretch').forEach(stretch => {
+  stretch.addEventListener('toggle', () => {
+    if (!stretch.open) return;
+    const demo = stretch.querySelector('template');
+    if (demo) demo.replaceWith(demo.content);
+  });
+});
+
 (() => {
   if (!navigator.clipboard?.writeText) return;
 
