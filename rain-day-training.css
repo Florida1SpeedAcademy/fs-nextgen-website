@@ -186,3 +186,20 @@
   border: 0;
 }
 .rain-stretch a { color: var(--gold); text-underline-offset: .18em; }
+
+.rain-today, .rain-timer {
+  padding: 16px 20px;
+  border: 1px solid #425d80;
+  background: #14243a;
+}
+.rain-today { margin-bottom: 28px; border-left: 3px solid var(--gold); }
+.rain-today h2 { margin-bottom: 8px; font-size: clamp(30px, 5vw, 48px); }
+.rain-today p, .rain-timer p { margin: 4px 0; }
+.rain-plan-date { color: var(--gold); font-weight: 800; }
+.rain-plan-links { padding-left: 20px; margin-bottom: 0; }
+.rain-plan-links a, .rain-steps a { color: var(--gold); text-underline-offset: .18em; }
+.rain-timer { margin-bottom: 17px; }
+.rain-timer h4 { margin: 0; font-size: 1rem; }
+.rain-timer p.rain-timer-clock { color: var(--gold); font-size: 2.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rain-timer-buttons { display: flex; gap: 10px; }
+.rain-stretch[id] { scroll-margin-top: 115px; }

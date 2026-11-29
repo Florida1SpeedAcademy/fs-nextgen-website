@@ -6,6 +6,14 @@ document.querySelectorAll('.rain-stretch').forEach(stretch => {
   });
 });
 
+function openLinkedStretch() {
+  if (window.location.hash === '#shoulder-stretch') {
+    document.getElementById('shoulder-stretch').open = true;
+  }
+}
+window.addEventListener('hashchange', openLinkedStretch);
+openLinkedStretch();
+
 (() => {
   if (!navigator.clipboard?.writeText) return;
 
