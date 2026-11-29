@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Drill Video Drop Box | FS NextGen Athletics</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="drill-video.css">
+</head>
+<body>
+<a class="skip-content" href="#main">Skip to content</a>
+<div class="topline"><div class="wrap">CENTRAL FLORIDA · YOUTH ATHLETICS · 501(c)(3) NONPROFIT <span>GSE / GRIT · SWAG · EFFORT</span></div></div>
+<header class="site-header"><div class="wrap nav-wrap"><a aria-label="Florida Speed Academy home" class="brand" href="index.html"><img alt="" src="assets/fs-lion-transparent.png"/><span class="brand-words"><strong>FLORIDA SPEED<br/>ACADEMY <em>INC.</em></strong><small>FS NEXTGEN ATHLETICS</small></span></a><nav aria-label="Main navigation" class="site-nav" id="site-nav"><a class="" href="index.html">Home</a><a href="track-and-field.html">Track &amp; Field</a><a href="athlete-profiles.html">Athletes</a><a class="" href="7v7-hub.html">7v7 Football</a><a class="" href="youth-services.html">Youth Services</a><a class="" href="meets.html">Meet Schedule</a><a class="" href="store.html">Team Store</a><a class="nav-donate" href="registration.html#signup">REGISTER ATHLETE ↗</a></nav><button aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span><span></span></button></div></header>
+
+
+<main id="main" class="wrap video-drop">
+  <a href="rain-day-training.html">← Rain Day Training</a>
+  <h1>Drill Video <em>Drop Box.</em></h1>
+  <p id="video-status" role="status" aria-live="polite"></p>
+  <section id="video-parent">
+    <p id="video-invite-help">Parents and guardians can submit one assigned drill using the private upload link from their coach.</p>
+    <form id="video-upload" hidden>
+      <p>Film one drill from the side. Keep the athlete’s whole body and feet in frame and include only your athlete. For shot put or discus, film the empty-hand drill.</p>
+      <label>Athlete’s first name and last initial <input name="athlete" maxlength="40" required></label>
+      <label>Parent or guardian email <input name="email" type="email" maxlength="254" required></label>
+      <label>Assigned drill
+        <select name="drill" required>
+          <option value="">Select a drill</option>
+          <option>Development</option><option>Sprints</option><option>Distance</option><option>Field Events</option>
+          <option>Shot Put</option><option>Discus</option>
+          <option>Forward Jump and Stick</option><option>Backward Jump and Stick</option><option>Lateral Jump and Stick</option>
+          <option>Quarter Eagles</option><option>Balance Pick Up Game</option><option>Linear Run &amp; Stick</option>
+          <option>Skip &amp; Crossover</option><option>Carioca</option><option>Drop Skip</option>
+          <option>Mental Fatigue Drill</option><option>Challenge Distance Drill</option>
+        </select>
+      </label>
+      <label>Video clip <span>10–20 seconds, MP4 or MOV, up to 18 MB</span>
+        <input type="file" name="video" accept="video/mp4,video/quicktime,.mp4,.mov" required>
+      </label>
+      <p>Florida Speed Academy stores the clip, athlete label, and your email privately for coaching review. Contact <a href="mailto:floridaspeedacademy@gmail.com">Florida Speed Academy</a> to request removal.</p>
+      <label class="video-permission"><input type="checkbox" name="guardian" value="yes" required> I’m the athlete’s parent or legal guardian, and I give FS NextGen permission to review this clip and contact me with feedback.</label>
+      <button class="btn btn-primary" type="submit">Submit video</button>
+    </form>
+    <p><a id="video-staff-link" href="?staff=1">Coach sign-in</a></p>
+  </section>
+  <section id="video-staff" hidden>
+    <form id="video-login">
+      <p>Sign in with your private FS NextGen roster account.</p>
+      <label>Staff email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="video-actions"><button class="btn btn-primary" type="submit">Sign in</button><a href="admin-roster.html">Roster sign-in or password help</a></div>
+    </form>
+    <section id="video-inbox" hidden>
+      <div class="video-actions">
+        <button type="button" id="video-create" class="btn btn-primary">Create parent upload link</button>
+        <button type="button" id="video-refresh" class="btn btn-outline">Refresh inbox</button>
+        <button type="button" id="video-sign-out" class="btn btn-outline">Sign out</button>
+      </div>
+      <label id="video-share" hidden>Private upload link
+        <input id="video-share-url" type="url" readonly>
+        <span>Send this link to one parent. It accepts one clip and expires after 7 days.</span>
+      </label>
+      <h2>Coach inbox</h2>
+      <div id="video-submissions"></div>
+    </section>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="footer-brand" href="index.html"><img alt="" src="assets/fs-lion-transparent.png"/> <span><strong>FS NEXTGEN</strong><small>FLORIDA SPEED ACADEMY INC.</small></span></a><p>Built for speed. Designed for greatness.<br/>Preparing young athletes for the next level—and life beyond sports.</p></div><div><h3>EXPLORE</h3><a href="track-and-field.html">Track &amp; Field</a><a href="athlete-profiles.html">Athlete Profiles</a><a href="7v7-hub.html">7v7 Football</a><a href="youth-services.html">Youth Services</a></div><div><h3>MORE</h3><a href="about.html">About the Academy</a><a href="meets.html">2027 Meet Schedule</a><a href="store.html">Track &amp; Field Store</a><a href="donate.html">Support Our Mission</a></div><div><h3>GET IN TOUCH</h3><a href="mailto:floridaspeedacademy@gmail.com">floridaspeedacademy@gmail.com</a><p>Serving Seminole County &amp; surrounding Central Florida communities.</p><a class="btn btn-mini" href="registration.html#signup">JOIN NEXTGEN <span aria-hidden="true">↗</span></a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Florida Speed Academy Inc. All rights reserved.</span><span>BE WHO YOU SAY YOU ARE.   /   FEAR THE STANDARD.</span></div></div></footer>
+
+
+<script defer src="site.js"></script>
+<script defer src="admin-roster-config.js"></script>
+<script defer src="drill-video.js"></script>
+</body>
+</html>
