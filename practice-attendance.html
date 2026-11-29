@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="drill-video.css">
   <link rel="stylesheet" href="practice-attendance.css">
   <script defer src="admin-roster-config.js"></script>
-  <script defer src="practice-attendance.js"></script>
+  <script defer src="parent-practice-sign-in.js"></script>
 </head>
 <body>
 <a class="skip-content" href="#main">Skip to content</a>
@@ -24,54 +24,27 @@
 </header>
 <main id="main" class="wrap video-drop attendance">
   <h1>Practice <em>Sign-In</em></h1>
-  <p id="attendance-message" role="status" aria-live="polite">Loading coach access…</p>
-  <noscript><p>Turn on JavaScript to use the practice sign-in sheet.</p></noscript>
-  <form id="attendance-login" hidden>
-    <p>Sign in with your FS NextGen coach or roster account.</p>
-    <label>Staff email <input name="email" type="email" autocomplete="username" required></label>
-    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-    <div class="video-actions">
-      <button class="btn btn-primary" type="submit">Sign in</button>
-      <a href="admin-roster.html">Password help</a>
+  <p>Parents and guardians, check in your athlete when you arrive at practice.</p>
+  <p id="parent-practice-date"></p>
+  <noscript><p>Turn on JavaScript to check in your athlete.</p></noscript>
+  <form id="parent-practice-form">
+    <div class="attendance-fields">
+      <label>Athlete’s full name <input name="athlete" maxlength="80" minlength="2" autocomplete="off" required></label>
+      <label>Practice group
+        <select name="group" required>
+          <option value="">Select a group</option>
+          <option>Development</option>
+          <option>Sprints</option>
+          <option>Distance</option>
+          <option>Field Events</option>
+          <option>Conditioning</option>
+          <option>Not sure</option>
+        </select>
+      </label>
     </div>
+    <button class="btn btn-primary" type="submit" disabled>Check in athlete</button>
   </form>
-  <section id="attendance-sheet" hidden>
-    <div class="video-actions attendance-nav">
-      <a href="drill-video.html?staff=1">Coach inbox</a>
-      <button class="btn btn-outline" type="button" id="attendance-sign-out">Sign out</button>
-    </div>
-    <div class="attendance-date">
-      <label for="practice-date">Practice date <input id="practice-date" type="date" required></label>
-      <div class="video-actions">
-        <button class="btn btn-outline" type="button" id="attendance-today">Today</button>
-        <button class="btn btn-outline" type="button" id="attendance-refresh">Refresh</button>
-      </div>
-    </div>
-    <form id="attendance-add">
-      <div class="attendance-fields">
-        <label>Athlete’s full name <input name="athlete" maxlength="80" minlength="2" autocomplete="off" required></label>
-        <label>Practice group
-          <select name="group" required>
-            <option value="">Select a group</option>
-            <option>Development</option>
-            <option>Sprints</option>
-            <option>Distance</option>
-            <option>Field Events</option>
-            <option>Conditioning</option>
-          </select>
-        </label>
-      </div>
-      <button class="btn btn-primary" type="submit">Check in athlete</button>
-    </form>
-    <h2>Daily attendance</h2>
-    <p id="attendance-count"></p>
-    <div id="attendance-records" hidden>
-      <table>
-        <thead><tr><th scope="col">Athlete</th><th scope="col">Group</th><th scope="col">Logged at (ET)</th><th scope="col">Action</th></tr></thead>
-        <tbody id="attendance-rows"></tbody>
-      </table>
-    </div>
-  </section>
+  <p id="attendance-message" role="status" aria-live="polite"></p>
 </main>
 </body>
 </html>
