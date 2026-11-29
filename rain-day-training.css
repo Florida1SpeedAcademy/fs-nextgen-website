@@ -72,7 +72,7 @@
 
 .rain-safety h3 { font-size: 25px; }
 .rain-safety p { margin: 6px 0 0; }
-.rain-safety a, .rain-card-actions a { color: var(--gold); text-underline-offset: .18em; }
+.rain-safety a, .rain-card-actions a, .rain-source a { color: var(--gold); text-underline-offset: .18em; }
 
 .rain-workouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rain-card {
