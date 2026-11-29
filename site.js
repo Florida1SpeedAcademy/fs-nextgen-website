@@ -1,5 +1,16 @@
 (()=>{'use strict';
 const menuButton=document.querySelector('.menu-toggle');const menu=document.querySelector('.site-nav');
+if (menu) {
+  const coachLogin = document.createElement('a');
+  coachLogin.href = '/drill-video.html?staff=1';
+  coachLogin.textContent = 'Coach Login';
+  if (location.pathname === '/drill-video.html' && new URLSearchParams(location.search).has('staff')) {
+    coachLogin.setAttribute('aria-current', 'page');
+    coachLogin.classList.add('is-active');
+  }
+  const primaryAction = menu.querySelector('.nav-donate');
+  menu.insertBefore(coachLogin, primaryAction);
+}
 if(menuButton&&menu){menuButton.addEventListener('click',()=>{const expanded=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!expanded));menuButton.setAttribute('aria-label',expanded?'Open menu':'Close menu');menu.classList.toggle('open',!expanded)});for(const link of menu.querySelectorAll('a'))link.addEventListener('click',()=>{menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')});window.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}});}
 const year=document.getElementById('year');if(year)year.textContent=String(new Date().getFullYear());
 const email='floridaspeedacademy@gmail.com';
