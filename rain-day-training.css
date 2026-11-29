@@ -1,0 +1,138 @@
+.rain-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 75px);
+  padding-block: clamp(42px, 7vw, 98px);
+}
+
+.rain-back {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.rain-hero h1 {
+  margin: 15px 0 20px;
+  font-size: clamp(62px, 9vw, 136px);
+}
+
+.rain-hero .hero-lead { margin-bottom: 0; }
+
+.rain-hero-photo {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #55739c;
+  border-bottom: 4px solid var(--gold);
+}
+
+.rain-hero-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: saturate(.75) brightness(.85);
+}
+
+.rain-hero-photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #005bff35, transparent 70%);
+  content: '';
+  pointer-events: none;
+}
+
+.rain-library { padding-block: clamp(38px, 6vw, 85px); }
+.rain-library h2 { margin: 0 0 20px; }
+.rain-library a:focus-visible, .rain-library button:focus-visible, .rain-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.rain-group-nav, .rain-workouts { display: grid; gap: 14px; }
+.rain-group-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rain-group-nav a {
+  display: grid;
+  padding: 16px;
+  background: #14243a;
+  border: 1px solid #425d80;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.rain-group-nav a:hover { border-color: var(--gold); }
+.rain-group-nav strong { font: 800 clamp(21px, 3vw, 31px)/1.1 'Barlow Condensed', sans-serif; }
+.rain-group-nav span { color: var(--muted); font-size: .9rem; }
+
+.rain-safety {
+  margin: 26px 0;
+  padding: 17px 20px;
+  border-left: 3px solid var(--gold);
+  background: #141f2e;
+}
+
+.rain-safety h3 { font-size: 25px; }
+.rain-safety p { margin: 6px 0 0; }
+.rain-safety a, .rain-card-actions a { color: var(--gold); text-underline-offset: .18em; }
+
+.rain-workouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rain-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 34px);
+  scroll-margin-top: 115px;
+  border: 1px solid #405b80;
+  border-top: 3px solid var(--blue2);
+  background: linear-gradient(145deg, #14243a, #0b1524);
+}
+.rain-card:target { border-color: var(--gold); }
+
+.rain-card header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rain-card h3 { font-size: clamp(32px, 4vw, 48px); }
+.rain-card header p { margin: 3px 0 0; color: var(--muted); }
+.rain-card header > span { color: var(--gold); font-weight: 800; white-space: nowrap; }
+
+.rain-steps { display: grid; gap: 13px; margin: 20px 0; padding-left: 22px; }
+.rain-steps li::marker { color: var(--gold); font-weight: 800; }
+.rain-steps p { margin: 2px 0 0; color: #c8d6e6; }
+
+.rain-easier, .rain-note { margin: 0 0 16px; }
+.rain-easier strong { color: var(--gold); }
+.rain-note { color: var(--muted); }
+.rain-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: auto; }
+.rain-copy {
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid #6682a5;
+  color: var(--white);
+  background: #152a44;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rain-copy-status {
+  position: fixed;
+  z-index: 4;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  padding: 10px 18px;
+  border: 1px solid var(--gold);
+  background: #101b2c;
+}
+.rain-copy-status:empty { padding: 0; border: 0; }
+
+@media (max-width: 720px) {
+  .rain-hero-grid, .rain-workouts { grid-template-columns: 1fr; }
+  .rain-group-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rain-hero-photo img { aspect-ratio: 16 / 8; }
+}
