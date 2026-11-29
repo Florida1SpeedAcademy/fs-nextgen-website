@@ -2,7 +2,9 @@
   const get = id => document.getElementById(id);
   const status = message => { get('video-status').textContent = message; };
   const config = window.FSA_ROSTER_CONFIG;
-  const token = new URLSearchParams(location.hash.slice(1)).get('invite');
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const token = fragment.get('invite');
+  const coachInvite = fragment.get('coach');
   const staffMode = new URLSearchParams(location.search).has('staff') && !token;
   const maxBytes = 18 * 1024 * 1024;
 
@@ -29,6 +31,38 @@
       video.playsInline = true;
       video.src = url;
     });
+  }
+
+  if (coachInvite) {
+    get('video-parent').hidden = true;
+    get('coach-signup').hidden = false;
+    const form = get('coach-activate');
+    if (!/^[a-f0-9]{64}$/.test(coachInvite)) {
+      form.hidden = true;
+      status('This invitation is incomplete. Ask your roster administrator for a new link.');
+      return;
+    }
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      const values = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      status('Activating your coach account…');
+      try {
+        const response = await fetch(config.supabaseUrl + '/functions/v1/drill-coach', {
+          method:'POST', headers:{'content-type':'application/json','x-coach-invite':coachInvite},
+          body:JSON.stringify(values),
+        });
+        const result = await response.json();
+        status(result.message || 'Signup could not be completed.');
+        if (!response.ok) return;
+        form.reset();
+        form.hidden = true;
+        history.replaceState(null,'',location.pathname);
+      } catch { status('Could not reach coach signup. Try again.'); }
+      finally { button.disabled = false; }
+    });
+    return;
   }
 
   if (!staffMode) {
@@ -85,6 +119,13 @@
     const list = get('video-submissions');
     const previews = new Set();
     let loadNumber = 0;
+    let canManage = false;
+    const hex = bytes => [...new Uint8Array(bytes)].map(n => n.toString(16).padStart(2,'0')).join('');
+    async function newToken() {
+      const token = hex(crypto.getRandomValues(new Uint8Array(32)));
+      const hash = hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)));
+      return {token, hash};
+    }
 
     function clearInbox() {
       ++loadNumber;
@@ -154,7 +195,8 @@
         if (error) throw error;
         setMail(cue);
         status('Coaching cue saved. You can now draft the parent email.');
-      }), mail, button('Delete submission', async () => {
+      }), mail);
+      if (canManage) actions.append(button('Delete submission', async () => {
         if (!confirm('Permanently remove this video and its coaching note?')) return;
         const removed = await bucket.remove([row.object_path]);
         if (removed.error) throw removed.error;
@@ -180,16 +222,80 @@
     async function showStaff() {
       const {data: session} = await api.auth.getSession();
       if (!session?.session) return;
-      const {data,error} = await api.rpc('roster_staff_authorized');
+      const {data,error} = await api.rpc('drill_video_coach_authorized');
       if (error || data !== true) {
         status('This account does not have coach inbox access.');
         return;
       }
+      const approval = await api.rpc('roster_staff_authorized');
+      canManage = approval.data === true;
       form.hidden = true;
       inbox.hidden = false;
+      get('coach-management').hidden = !canManage;
       status('');
-      await loadInbox();
+      await Promise.all([loadInbox(), ...(canManage ? [loadCoaches()] : [])]);
     }
+
+    async function loadCoaches() {
+      const {data,error} = await api.from('drill_video_coaches').select('email,used_at,expires_at').order('email');
+      if (!canManage) return;
+      const list = get('coach-list');
+      list.replaceChildren();
+      if (error) {
+        list.textContent = 'Could not load coach access. Refresh to try again.';
+        return;
+      }
+      for (const coach of data) {
+        const entry = document.createElement('li');
+        const label = document.createElement('span');
+        const state = coach.used_at ? 'Active' : Date.parse(coach.expires_at) < Date.now() ? 'Invite expired' : 'Invited';
+        label.textContent = coach.email + ' · ' + state + ' ';
+        entry.append(label,button('Remove access',async () => {
+          if (!confirm('Remove video inbox access for ' + coach.email + '?')) return;
+          const removed = await api.from('drill_video_coaches').delete().eq('email',coach.email).select('email').single();
+          if (removed.error) throw removed.error;
+          get('coach-share').hidden = true;
+          get('coach-share-url').value = '';
+          await loadCoaches();
+          status('Coach access removed.');
+        }));
+        list.append(entry);
+      }
+      if (!data.length) list.textContent = 'No additional coaches have been invited.';
+    }
+
+    get('coach-invite').addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!canManage) return;
+      const request = event.currentTarget;
+      const control = request.querySelector('button');
+      const email = String(new FormData(request).get('email')).trim().toLowerCase();
+      control.disabled = true;
+      get('coach-share').hidden = true;
+      get('coach-share-url').value = '';
+      try {
+        const {token,hash} = await newToken();
+        const {error} = await api.from('drill_video_coaches').insert({
+          email, invite_hash:hash, expires_at:new Date(Date.now() + 7 * 86400000).toISOString(),
+        });
+        if (error?.code === '23505') {
+          status('That coach already has access or an invitation. Remove an expired invite before creating another.');
+          return;
+        }
+        if (error) throw error;
+        if (!canManage) return;
+        const link = location.origin + location.pathname + '#coach=' + token;
+        request.reset();
+        get('coach-share-url').value = link;
+        get('coach-share').hidden = false;
+        try {
+          await navigator.clipboard.writeText(link);
+          status('Coach signup link copied. Send it privately to ' + email + '.');
+        } catch { status('Copy the coach signup link below and send it privately to ' + email + '.'); }
+        await loadCoaches();
+      } catch { status('Could not create the coach signup link.'); }
+      finally { control.disabled = false; }
+    });
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -217,9 +323,7 @@
       const control = event.currentTarget;
       control.disabled = true;
       try {
-        const hex = bytes => [...new Uint8Array(bytes)].map(n => n.toString(16).padStart(2,'0')).join('');
-        const invite = hex(crypto.getRandomValues(new Uint8Array(32)));
-        const tokenHash = hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(invite)));
+        const {token:invite,hash:tokenHash} = await newToken();
         const {error} = await api.from('drill_video_invites').insert({token_hash:tokenHash});
         if (error) throw error;
         const link = location.origin + location.pathname + '#invite=' + invite;
@@ -239,6 +343,11 @@
       form.hidden = false;
       get('video-share').hidden = true;
       get('video-share-url').value = '';
+      canManage = false;
+      get('coach-management').hidden = true;
+      get('coach-share').hidden = true;
+      get('coach-share-url').value = '';
+      get('coach-list').replaceChildren();
     });
     showStaff().catch(() => status('Could not check coach access. Refresh to try again.'));
   }

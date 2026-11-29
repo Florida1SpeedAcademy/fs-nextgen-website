@@ -46,9 +46,19 @@
     </form>
     <p><a id="video-staff-link" href="?staff=1">Coach sign-in</a></p>
   </section>
+  <section id="coach-signup" hidden>
+    <h2>Set up your coach account</h2>
+    <form id="coach-activate">
+      <p>Use the email that received your invitation. If you have an account, use its current password.</p>
+      <label>Coach email <input name="email" type="email" maxlength="254" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" maxlength="72" autocomplete="new-password" required><span>New passwords need at least 12 characters.</span></label>
+      <button class="btn btn-primary" type="submit">Activate coach account</button>
+    </form>
+    <p><a href="?staff=1">Go to coach sign-in</a></p>
+  </section>
   <section id="video-staff" hidden>
     <form id="video-login">
-      <p>Sign in with your private FS NextGen roster account.</p>
+      <p>Sign in with your FS NextGen coach or roster account. New coaches can sign up with a private link from the roster administrator.</p>
       <label>Staff email <input name="email" type="email" autocomplete="username" required></label>
       <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
       <div class="video-actions"><button class="btn btn-primary" type="submit">Sign in</button><a href="admin-roster.html">Roster sign-in or password help</a></div>
@@ -63,6 +73,18 @@
         <input id="video-share-url" type="url" readonly>
         <span>Send this link to one parent. It accepts one clip and expires after 7 days.</span>
       </label>
+      <section id="coach-management" hidden>
+        <h2>Coach access</h2>
+        <form id="coach-invite">
+          <label>Coach email <input name="email" type="email" maxlength="254" required></label>
+          <button class="btn btn-primary" type="submit">Create coach signup link</button>
+          <label id="coach-share" hidden>Private coach signup link
+            <input id="coach-share-url" type="url" readonly>
+            <span>Send the link privately to this coach. It can be used once within 7 days.</span>
+          </label>
+        </form>
+        <ul id="coach-list"></ul>
+      </section>
       <h2>Coach inbox</h2>
       <div id="video-submissions"></div>
     </section>
@@ -73,6 +95,6 @@
 
 <script defer src="site.js"></script>
 <script defer src="admin-roster-config.js"></script>
-<script defer src="drill-video.js"></script>
+<script defer src="drill-video.js?v=2"></script>
 </body>
 </html>
