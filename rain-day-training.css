@@ -137,3 +137,43 @@
   .rain-group-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rain-hero-photo img { aspect-ratio: 16 / 8; }
 }
+
+.rain-drill-jump { margin: 14px 0 0; }
+.rain-drill-jump a { color: var(--gold); text-underline-offset: .18em; }
+
+.rain-drill-bank {
+  margin-top: clamp(36px, 6vw, 72px);
+  scroll-margin-top: 115px;
+}
+
+.rain-drill-bank > p { color: var(--muted); max-width: 72ch; }
+.rain-drill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rain-drill-group h3 { margin: 0 0 10px; font-size: 27px; }
+.rain-drill {
+  margin-bottom: 8px;
+  border: 1px solid #425d80;
+  background: #14243a;
+}
+
+.rain-drill summary {
+  min-height: 44px;
+  padding: 9px 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.rain-drill[open] summary { border-bottom: 1px solid #425d80; }
+.rain-drill summary:hover, .rain-drill summary::marker, .rain-drill strong { color: var(--gold); }
+.rain-drill summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rain-drill div { padding: 12px; }
+.rain-drill p { margin: 0 0 8px; color: #c8d6e6; }
+.rain-drill p:last-child { margin-bottom: 0; }
+
+@media (max-width: 720px) {
+  .rain-drill-grid { grid-template-columns: 1fr; }
+}
