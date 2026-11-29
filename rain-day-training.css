@@ -105,6 +105,7 @@
 .rain-easier, .rain-note { margin: 0 0 16px; }
 .rain-easier strong { color: var(--gold); }
 .rain-note { color: var(--muted); }
+.rain-source { margin: 22px 0 0; font-size: .9rem; }
 .rain-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: auto; }
 .rain-copy {
   min-height: 44px;
