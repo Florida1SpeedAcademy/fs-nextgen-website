@@ -108,7 +108,7 @@
   const cards = node('div');
   cards.className = 'season-card-grid';
   for (const mark of marks) {
-    const event = mark.querySelector('span').textContent.trim();
+    const event = mark.dataset.personalRecord ?? mark.querySelector('span').textContent.trim();
     const results = events.get(event);
     if (!results?.length) {
       cards.append(mark.cloneNode(true));
@@ -123,7 +123,12 @@
     const card = node('article');
     card.className = 'season-card';
     const metrics = node('dl');
-    addMetric(metrics, 'Season best', best.mark, `${best.meet} · ${best.date}`);
+    const hasPersonalRecord = mark.hasAttribute('data-personal-record');
+    if (hasPersonalRecord) {
+      addMetric(metrics, 'Personal record', mark.querySelector('strong').textContent, mark.querySelector('small').textContent);
+    }
+    addMetric(metrics, hasPersonalRecord ? 'Best published meet result' : 'Season best',
+      best.mark, `${best.meet} · ${best.date}`);
     const improvement = direction * (best.value - first.value);
     if (improvement > 0) {
       addMetric(metrics, isField ? 'First meet to best' : 'First race to best',
@@ -145,5 +150,5 @@
   const heading = document.querySelector('.athlete-detail .section-head');
   heading.querySelector('h2').textContent = 'Season cards';
   heading.querySelector('.section-intro').textContent =
-    'See season bests, top finishes, and meet-by-meet progress. The meet log below links to the published results.';
+    'See best marks, top finishes, and meet-by-meet progress. The meet log below links to the published results.';
 })();
