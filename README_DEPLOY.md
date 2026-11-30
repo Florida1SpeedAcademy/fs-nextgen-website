@@ -31,7 +31,6 @@ This is a **fresh, responsive, multipage, GitHub Pages-ready static website** re
 - Fan gear has an **email inquiry bag**, not a payment checkout. Do not advertise it as a functioning online store checkout until sales links and item prices are ready.
 - Before publishing youth athlete profiles, confirm you have the necessary parent/guardian permissions for displaying names and performance history.
 - The image assets are from the previously prepared Florida Speed Academy website archive and team store archive. No artificial athlete profiles or unapproved photos have been added.
-- Price differences between the standalone track gear bundle ($150) and the full-season track program ($375) need confirmation; the latter is labeled as including a uniform package.
 
 ## Site maintenance
 - Primary colors: royal blue `#005BFF`, gold `#FFE200`, graphite/navy, optional girls' pink `#FF459C`.
@@ -73,19 +72,15 @@ The 7v7 homepage program card and 7v7 hero both display `assets/underdog-mentali
 - Athlete directory and individual profile updated (Natalia 9 verified records across 6 meets; site 129 performance records from 11 meets).
 
 
-## 2027 Track & Field fees — latest revision (November 6, 2026)
-- Indoor-only program: **$150 per athlete**.
-- Outdoor-only program: **$275 per athlete**.
-- Combined Indoor + Outdoor full-season: **$375 per athlete** (save **$50** versus buying the two separately for $425); athlete uniform package included.
-- Updated the homepage under the Track & Field programs, Track & Field pricing comparison, and registration information. The registration dropdown already included these exact amounts and still does.
-- These track registration fees are separate from the standalone team-store merchandise. Do not confuse the store's existing $150 athlete apparel bundle with the $150 indoor-season enrollment fee. Confirm package overlap with the staff before accepting duplicate payments.
-- Program prices are advertised, but the static registration form still creates an email inquiry and does **not** process or collect payment.
-
+## 2027 Track & Field fees
+- Outdoor track is $275 per athlete, including a $50 deposit applied to the total.
+- A coach follows up with payment details after the family requests enrollment.
+- Team store purchases are separate.
 
 ## Athlete registration (Google Docs / Google Forms)
 
 - A new `REGISTER ATHLETE` button is included in the main navigation and homepage; it points to `registration.html#signup`.
 - The registration page has a Google Docs-compatible template (`FS_NextGen_2027_Athlete_Registration_Google_Docs_Template.docx`). To use it in Google Docs, upload it to Drive and open it with Google Docs. Make one private copy for each family.
 - The existing on-site web form currently uses a `mailto:` message and is NOT connected to Google Forms, Sheets, or payment processing. Do not describe it as completed enrollment.
-- For a real online submission workflow: create a form at https://forms.google.com, add athlete and guardian fields and the $150/$275/$375 program choices, select Responses → Link to Sheets, then replace the website registration CTA URL with the published Google Form responder link. Check access permissions and test with a dummy submission before publishing.
+- For a real online submission workflow: create a form at https://forms.google.com, add athlete and guardian fields and the $275 outdoor track option, select Responses → Link to Sheets, then replace the website registration CTA URL with the published Google Form responder link. Check access permissions and test with a dummy submission before publishing.
 - **Privacy:** Do not use one shared editable Google Doc for all athlete registrations. Restrict access to submissions; avoid payment card data and sensitive medical information.
