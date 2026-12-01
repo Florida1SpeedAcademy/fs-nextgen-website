@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b101b">
+<title>FS NextGen | 40-Yard Dash</title>
+<meta name="description" content="Time 40-yard dashes and track athlete personal bests.">
+<link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="../" aria-label="Florida Speed Academy home"><img class="mark" src="../assets/homepage-2027/assets/fs-lion.png" width="42" height="42" alt=""><span>FS NEXTGEN<small>FLORIDA SPEED ACADEMY</small></span></a>
+    <a class="home-link" href="../">Back to home</a>
+  </div>
+</header>
+<main class="shell">
+  <div class="intro">
+    <h1>40-YARD <em>DASH</em></h1>
+    <p>Time each run and track your athletes’ personal bests.</p>
+  </div>
+  <div class="dashboard">
+    <section class="timing" aria-label="Dash stopwatch">
+      <div class="track" aria-hidden="true"></div>
+      <div class="timing-top"><span><i></i> HAND TIMING</span><span>40 YD</span></div>
+      <div class="clock"><span id="time" role="timer" aria-live="off">0.00</span><span class="unit">SEC</span></div>
+      <p class="clock-note" id="clock-note">Tap Start as the athlete moves.</p>
+      <div class="controls">
+        <button type="button" id="toggle" class="primary">Start</button>
+        <button type="button" id="reset" class="secondary" disabled>Reset</button>
+      </div>
+    </section>
+    <section class="card record" aria-labelledby="record-title">
+      <h2 id="record-title">Record a run</h2>
+      <form id="record-form">
+        <label for="athlete">Athlete name</label>
+        <input id="athlete" list="athletes" placeholder="Enter or select an athlete" maxlength="80" autocomplete="off" required>
+        <datalist id="athletes"></datalist>
+        <div class="stats">
+          <div><span>Personal best</span><strong id="best">—</strong></div>
+          <div><span>Attempts</span><strong id="attempts">0</strong></div>
+        </div>
+        <button type="submit" class="save" id="save" disabled>Save result</button>
+      </form>
+      <p class="notice" id="notice" role="status"></p>
+    </section>
+  </div>
+  <section class="card history" aria-labelledby="history-title">
+    <div class="history-heading">
+      <div><h2 id="history-title">Run history</h2><p id="history-count">0 runs</p></div>
+      <div class="history-actions">
+        <label class="sr-only" for="filter">Filter by athlete</label>
+        <select id="filter"><option value="">All athletes</option></select>
+        <button type="button" id="export" class="secondary" disabled>Export CSV</button>
+      </div>
+    </div>
+    <div id="empty" class="empty">Saved runs will appear here.</div>
+    <div id="results" class="table-wrap" hidden>
+      <table>
+        <thead><tr><th scope="col">Athlete</th><th scope="col">Time</th><th scope="col">Date</th></tr></thead>
+        <tbody id="runs"></tbody>
+      </table>
+    </div>
+    <p class="storage-note">Results stay in this browser. Export a CSV to keep a copy.</p>
+  </section>
+</main>
+</body>
+</html>
