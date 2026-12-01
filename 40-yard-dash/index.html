@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0b101b">
 <title>FS NextGen | 40-Yard Dash</title>
 <meta name="description" content="Time 40-yard dashes and track athlete personal bests.">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="app.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -19,34 +19,39 @@
 <main class="shell">
   <div class="intro">
     <h1>40-YARD <em>DASH</em></h1>
-    <p>Time each run and track your athletes’ personal bests.</p>
+    <p>Start athletes together and stop each timer as they cross the line.</p>
   </div>
-  <div class="dashboard">
-    <section class="timing" aria-label="Dash stopwatch">
-      <div class="track" aria-hidden="true"></div>
-      <div class="timing-top"><span><i></i> HAND TIMING</span><span>40 YD</span></div>
-      <div class="clock"><span id="time" role="timer" aria-live="off">0.00</span><span class="unit">SEC</span></div>
-      <p class="clock-note" id="clock-note">Tap Start as the athlete moves.</p>
-      <div class="controls">
-        <button type="button" id="toggle" class="primary">Start</button>
-        <button type="button" id="reset" class="secondary" disabled>Reset</button>
+  <section aria-labelledby="timers-title">
+    <div class="session-heading">
+      <h2 id="timers-title">Athlete timers</h2>
+      <div class="session-actions">
+        <button type="button" id="add-timer" class="secondary">Add athlete timer</button>
+        <button type="button" id="start-all" class="primary" hidden>Start all timers</button>
+        <button type="button" id="save-all" class="save" hidden>Save finished runs</button>
       </div>
-    </section>
-    <section class="card record" aria-labelledby="record-title">
-      <h2 id="record-title">Record a run</h2>
-      <form id="record-form">
-        <label for="athlete">Athlete name</label>
-        <input id="athlete" list="athletes" placeholder="Enter or select an athlete" maxlength="80" autocomplete="off" required>
-        <datalist id="athletes"></datalist>
+    </div>
+    <p id="session-notice" class="notice" role="status"></p>
+    <div class="dashboard" id="timers"></div>
+    <datalist id="athletes"></datalist>
+    <template id="timer-template">
+      <article class="timing">
+        <div class="track" aria-hidden="true"></div>
+        <div class="timing-top"><h3 class="lane-title"></h3><button type="button" class="secondary remove-timer">Remove</button></div>
+        <label class="athlete-label">Athlete name <input class="athlete" list="athletes" placeholder="Enter or select an athlete" maxlength="80" autocomplete="off"></label>
         <div class="stats">
-          <div><span>Personal best</span><strong id="best">—</strong></div>
-          <div><span>Attempts</span><strong id="attempts">0</strong></div>
+          <div><span>Personal best</span><strong class="best">—</strong></div>
+          <div><span>Attempts</span><strong class="attempts">0</strong></div>
         </div>
-        <button type="submit" class="save" id="save" disabled>Save result</button>
-      </form>
-      <p class="notice" id="notice" role="status"></p>
-    </section>
-  </div>
+        <div class="clock"><span class="time" role="timer" aria-live="off">0.00</span><span class="unit">SEC</span></div>
+        <p class="clock-note">Ready</p>
+        <div class="controls">
+          <button type="button" class="primary toggle">Start</button>
+          <button type="button" class="secondary reset" hidden>Discard time</button>
+          <button type="button" class="save save-result" hidden>Save result</button>
+        </div>
+      </article>
+    </template>
+  </section>
   <section class="card history" aria-labelledby="history-title">
     <div class="history-heading">
       <div><h2 id="history-title">Run history</h2><p id="history-count">0 runs</p></div>
