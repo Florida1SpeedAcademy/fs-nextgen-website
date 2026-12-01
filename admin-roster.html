@@ -32,6 +32,9 @@ input::placeholder{color:#a2adbd}.button{border:0;border-radius:9px;background:v
 .footer-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:22px}
 [hidden]{display:none!important}
 @media(max-width:740px){header{padding:14px}.brand img{width:44px;height:44px}.metrics{grid-template-columns:repeat(2,1fr)}main{padding-top:25px}.toolbar input,.toolbar select{width:100%}.toolbar .button{flex:1}.metric{padding:13px}}
+.sibling-request{display:block;color:var(--gold);font-weight:800;margin-top:6px}
+.discount-field{display:grid;gap:4px;margin-top:9px;max-width:165px}
+.discount-field input{min-height:38px;padding:6px 9px}
 </style>
 </head>
 <body>
@@ -69,7 +72,8 @@ input::placeholder{color:#a2adbd}.button{border:0;border-radius:9px;background:v
 <div class="metric"><b id="balance-total">—</b><small>Assigned-plan balances</small></div>
 </div>
 <div class="panel">
-<div class="toolbar"><label class="archive-view-label" for="archive-view">Roster view<select id="archive-view"><option value="active">Active roster</option><option value="archived">Archived entries</option><option value="all">All entries</option></select></label><input type="search" id="search" placeholder="Search athlete or guardian" aria-label="Search roster"><select id="filter" aria-label="Filter payment status"><option value="all">All payment statuses</option><option value="paid">Paid in full</option><option value="partial">Partial / deposit</option><option value="unpaid">Unpaid</option><option value="unassigned">Plan not assigned</option><option value="review">Payment under review</option></select><button id="export" class="button gold" type="button">Export CSV</button></div>
+<div class="toolbar"><label class="archive-view-label" for="archive-view">Roster view<select id="archive-view"><option value="active">Active roster</option><option value="archived">Archived entries</option><option value="all">All entries</option><option value="sibling">Active sibling requests</option></select></label><input type="search" id="search" placeholder="Search athlete or guardian" aria-label="Search roster"><select id="filter" aria-label="Filter payment status"><option value="all">All payment statuses</option><option value="paid">Paid in full</option><option value="partial">Partial / deposit</option><option value="unpaid">Unpaid</option><option value="unassigned">Plan not assigned</option><option value="review">Payment under review</option></select><button id="export" class="button gold" type="button">Export CSV</button></div>
+<p class="hint">To apply a sibling discount, choose Outdoor on the athlete’s row, enter the amount in dollars, and save. Confirm the adjusted balance with the family before they pay.</p>
 <div class="table-wrap"><table><thead><tr><th>Athlete</th><th>Guardian</th><th>Season plan</th><th>Verified paid</th><th>Remaining</th><th>Payment status</th><th>Enrollment</th></tr></thead><tbody id="roster-body"></tbody></table></div>
 <div id="roster-empty" class="empty" hidden>No athletes match this filter.</div><p class="footer-note" id="roster-note">Only active athletes count toward the dashboard totals. Archive duplicates or test submissions without deleting registrations. Choose Archived entries above to restore them.</p>
 </div>
@@ -80,5 +84,5 @@ input::placeholder{color:#a2adbd}.button{border:0;border-radius:9px;background:v
 </main>
 <script src="admin-roster-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.84.0/dist/umd/supabase.min.js" defer></script>
-<script src="admin-roster.js" defer></script>
+<script src="admin-roster.js?v=sibling-discounts-1" defer></script>
 </body></html>

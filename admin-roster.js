@@ -9,6 +9,10 @@
   const show = (id, visible) => { el(id).hidden = !visible; };
   let api = null, user = null, roster = [], review = [], loaded = false, locked = false, isPasswordRecovery = false;
 
+  function remaining(athlete) {
+    return Math.max(0, athlete.total - athlete.discount - athlete.paid);
+  }
+
   function notify(text) {
     el("message").textContent = text || "";
     show("message", Boolean(text));
@@ -24,7 +28,7 @@
   function status(r) {
     if (r.flaggedAmount > 0) return "review";
     if (!r.plan) return r.paid > 0 ? "partial" : "unassigned";
-    if (r.paid >= r.total && r.total > 0) return "paid";
+    if (remaining(r) === 0) return "paid";
     if (r.paid > 0) return "partial";
     return "unpaid";
   }
@@ -33,7 +37,9 @@
     const query = safeValue(el("search").value.trim()), filter = el("filter").value;
     const view = el("archive-view").value;
     return roster.filter(r => {
-      const archiveMatch = view === "all" || (view === "active" ? !r.archived : r.archived);
+      const archiveMatch = view === "all" || (
+        view === "archived" ? r.archived : !r.archived && (view !== "sibling" || r.sibling_discount_requested)
+      );
       const match = filter === "all" || status(r) === filter;
       return archiveMatch && match && (!query ||
         [r.first_name,r.last_name,r.guardian_name,r.email,r.phone].some(value => safeValue(value).includes(query)));
@@ -81,6 +87,12 @@
         }
       });
       name.append(archiveButton);
+      if (athlete.sibling_discount_requested) {
+        const request = document.createElement("span");
+        request.className = "sibling-request";
+        request.textContent = "Sibling discount requested";
+        name.append(request);
+      }
       const guardian = cell(row, athlete.guardian_name||"—");
       const contact = document.createElement("div");
       contact.className = "muted";
@@ -98,35 +110,70 @@
       select.value = athlete.plan || "";
       const save = document.createElement("button");
       save.type = "button"; save.className = "button dark"; save.textContent = "Save"; save.disabled = true;
-      select.addEventListener("change", () => {save.disabled = !select.value || select.value === (athlete.plan||"");});
+      const discountField = document.createElement("label");
+      discountField.className = "discount-field";
+      discountField.textContent = "Sibling discount ($)";
+      const discountInput = document.createElement("input");
+      discountInput.type = "number";
+      discountInput.min = "0";
+      discountInput.max = "225";
+      discountInput.step = "0.01";
+      discountInput.inputMode = "decimal";
+      discountInput.value = (athlete.discount / 100).toFixed(2);
+      discountInput.setAttribute("aria-label", "Sibling discount in dollars for " + athlete.first_name + " " + athlete.last_name);
+      discountField.append(discountInput);
+      function selectedDiscount() {
+        return select.value === "outdoor" ? Math.round(Number(discountInput.value) * 100) : 0;
+      }
+      function updateSave() {
+        discountField.hidden = select.value !== "outdoor";
+        save.disabled = athlete.archived || !select.value ||
+          (!discountField.hidden && !discountInput.validity.valid) ||
+          (select.value === athlete.plan && selectedDiscount() === athlete.discount);
+      }
+      select.addEventListener("change", updateSave);
+      discountInput.addEventListener("input", updateSave);
+      updateSave();
       save.addEventListener("click", async () => {
         const chosen = select.value;
-        if (!planOptions[chosen] || locked || chosen === athlete.plan) return;
-        locked = true; save.disabled = true;select.disabled = true;
-        notify("Saving "+athlete.first_name+"'s season package…");
+        const discount = selectedDiscount();
+        if (locked || save.disabled) return;
+        if (discount > athlete.discount && (athlete.flaggedAmount > 0 || discount > 27500 - athlete.paid)) {
+          notify("Review any flagged payments first. The discount cannot exceed the athlete’s unpaid balance.");
+          return;
+        }
+        if (athlete.discount && chosen !== "outdoor" &&
+            !window.confirm("Changing this athlete’s plan will clear the outdoor sibling discount. Continue?")) return;
+        locked = true; save.disabled = true;select.disabled = true;discountInput.disabled = true;
+        notify("Saving " + athlete.first_name + "’s plan and sibling discount…");
         try {
-          const result = await api.from("roster_dues")
-            .upsert({registration_id:athlete.id,plan:chosen},{onConflict:"registration_id"})
-            .select("registration_id,plan,total_due_cents").single();
+          const due = api.from("roster_dues");
+          const values = {plan: chosen, sibling_discount_cents: discount};
+          const write = athlete.plan
+            ? due.update(values).eq("registration_id", athlete.id)
+              .eq("plan", athlete.plan).eq("sibling_discount_cents", athlete.discount)
+            : due.insert({registration_id: athlete.id, ...values});
+          const result = await write.select("registration_id,plan,total_due_cents,sibling_discount_cents").single();
           if (result.error) throw result.error;
           athlete.plan = result.data.plan;
           athlete.total = result.data.total_due_cents;
-          notify("Season package saved. The balance has been recalculated from verified payments.");
+          athlete.discount = result.data.sibling_discount_cents;
+          notify("Saved for " + athlete.first_name + ". Remaining balance is " + currency(remaining(athlete)) + ".");
         } catch {
-          notify("Could not save the plan. It has not been changed. Check staff access and try again.");
+          notify("The change could not be confirmed. Refresh the roster and try again.");
         } finally {
           locked = false; render();
         }
       });
-      if (athlete.archived) { select.disabled = true; save.disabled = true; }
-      container.append(select,save);planCell.append(container);
+      if (athlete.archived) { select.disabled = true; discountInput.disabled = true; }
+      container.append(select,save);planCell.append(container,discountField);
       if (athlete.flaggedAmount > 0) {
         const hint = document.createElement("small");hint.className="tiny";
         hint.textContent = "Payment flagged for review";
         planCell.append(hint);
       }
       cell(row,currency(athlete.paid),"money");
-      cell(row,athlete.plan?currency(Math.max(0,athlete.total-athlete.paid)):"Not set","money");
+      cell(row,athlete.plan?currency(remaining(athlete)):"Not set","money");
       const payment = cell(row,"");
       const label = document.createElement("span");label.className="status "+status(athlete);
       label.textContent = statusLabels[status(athlete)];payment.append(label);
@@ -139,7 +186,7 @@
     const active = roster.filter(r=>!r.archived);
     const verified = active.reduce((total,r)=>total+r.paid,0);
     const assigned = active.filter(r=>r.plan);
-    const balance = assigned.reduce((total,r)=>total+Math.max(0,r.total-r.paid),0);
+    const balance = assigned.reduce((total,r)=>total+remaining(r),0);
     const unassigned = active.length-assigned.length;
     el("athlete-count").textContent=String(active.length);
     el("paid-count").textContent=String(active.filter(r=>status(r)==="paid").length);
@@ -158,7 +205,7 @@
   function calculate(registrations,payments,plans,flags,issues,archives) {
     const flagged = new Set(flags.map(x=>x.payment_intent_id).filter(Boolean));
     const archiveIds = new Set(archives.map(x=>x.registration_id));
-    const byId = new Map(registrations.map(r=>[r.id,{...r,paid:0,flaggedAmount:0,plan:null,total:null,archived:archiveIds.has(r.id)}]));
+    const byId = new Map(registrations.map(r=>[r.id,{...r,paid:0,flaggedAmount:0,plan:null,total:null,discount:0,archived:archiveIds.has(r.id)}]));
     const due = new Map(plans.map(x=>[x.registration_id,x]));
     const warnings=[];
     for (const pay of payments) {
@@ -175,6 +222,7 @@
       if (selected && planOptions[selected.plan]) {
         r.plan=selected.plan;
         r.total=Number(selected.total_due_cents)||0;
+        r.discount=Number(selected.sibling_discount_cents)||0;
       }
     }
     for (const x of flags) {
@@ -208,9 +256,9 @@
         await api.auth.signOut();show("auth-panel",true);return;
       }
       const [registrations,payments,plans,flags,issues,archives]=await Promise.all([
-        fetchAll("roster_registrations","id,first_name,last_name,guardian_name,email,phone,program,season,staff_clearance,created_at", q=>q.eq("season","2027")),
+        fetchAll("roster_registrations","id,first_name,last_name,guardian_name,email,phone,program,season,staff_clearance,created_at,sibling_discount_requested", q=>q.eq("season","2027")),
         fetchAll("roster_payments","session_id,registration_id,payment_intent_id,payment_link_id,kind,amount_cents,verified_at"),
-        fetchAll("roster_dues","registration_id,plan,total_due_cents"),
+        fetchAll("roster_dues","registration_id,plan,total_due_cents,sibling_discount_cents"),
         fetchAll("roster_payment_flags","payment_intent_id,reason,updated_at"),
         fetchAll("roster_issues","event_id,reason,created_at,resolved_at", q=>q.is("resolved_at",null)),
         fetchAll("roster_archives","registration_id,archived_at")
@@ -237,11 +285,12 @@
   }
   function exportCsv() {
     if (!loaded)return;
-    const headers=["Athlete first name","Athlete last name","Guardian","Guardian email","Guardian phone","Season","Plan","Verified paid USD","Unresolved flagged USD","Outstanding USD","Payment status","Enrollment clearance","Registered","Roster state"];
+    const headers=["Athlete first name","Athlete last name","Guardian","Guardian email","Guardian phone","Season","Plan","Sibling discount requested","Sibling discount USD","Verified paid USD","Unresolved flagged USD","Outstanding USD","Payment status","Enrollment clearance","Registered","Roster state"];
     const data=visibleRows().map(r=>[
       r.first_name,r.last_name,r.guardian_name,r.email,r.phone,r.season,formatPlan(r.plan),
+      r.sibling_discount_requested ? "Yes" : "No", (r.discount/100).toFixed(2),
       (r.paid/100).toFixed(2),(r.flaggedAmount/100).toFixed(2),
-      r.plan?(Math.max(0,r.total-r.paid)/100).toFixed(2):"",
+      r.plan?(remaining(r)/100).toFixed(2):"",
       status(r),r.staff_clearance,r.created_at,r.archived ? "Archived" : "Active"
     ]);
     const text=[headers,...data].map(row=>row.map(csvEscape).join(",")).join("\r\n");
