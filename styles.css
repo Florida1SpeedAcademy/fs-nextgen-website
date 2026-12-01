@@ -116,3 +116,7 @@
 .enrollment-fees>.enrollment-fee-featured{background:#ffe200;border-color:#ffe200}
 .enrollment-fee-featured span,.enrollment-fee-featured strong{color:#091522}
 .track-rate-footnote .ticks{margin-bottom:0}
+
+.coach-profiles{align-items:start}
+#coach-moore{scroll-margin-top:100px}
+.coach-profile-photo{display:block;width:100%;height:auto;margin-top:20px;border-radius:6px}
