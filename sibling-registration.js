@@ -2,21 +2,20 @@
   "use strict";
   const form = document.getElementById("registration-form");
   const program = document.getElementById("program-select");
-  const deposit = document.getElementById("outdoor-deposit-option");
+  const outdoorOption = document.getElementById("outdoor-option");
   const request = form.elements["Sibling discount requested"];
-  const consent = document.getElementById("sibling-roster-consent");
+  const consent = document.getElementById("track-roster-consent");
   const status = document.getElementById("sibling-status");
   const submit = document.getElementById("submit-registration");
   const next = form.elements["_next"];
   const standardNext = next.value;
-  const checkoutOrigin = "https://floridaspeedacademy.com";
   const endpoint = "https://rxhkfyfjdzmurqgzbxad.supabase.co/functions/v1/fs-register";
   let lastRequest = "";
   let submissionKey = "";
   let busy = false;
 
   function isOutdoor() {
-    return program.value.startsWith("Track & Field — Outdoor");
+    return program.value === outdoorOption.value;
   }
 
   function updateVisibility() {
@@ -24,7 +23,12 @@
     document.getElementById("sibling-request-field").hidden = !outdoor;
     document.getElementById("sibling-note").hidden = !outdoor;
     request.disabled = !outdoor;
-    document.getElementById("sibling-consent-field").hidden = !outdoor || !request.checked;
+    document.getElementById("track-roster-consent-field").hidden = !outdoor;
+    document.getElementById("outdoor-rate").hidden = !outdoor;
+    consent.disabled = !outdoor;
+    submit.textContent = outdoor && consent.checked && !request.checked
+      ? "SUBMIT & CONTINUE TO PAYMENT"
+      : "SUBMIT REGISTRATION REQUEST";
     consent.required = outdoor && request.checked;
     if (!busy) status.textContent = "";
   }
@@ -42,6 +46,7 @@
 
   program.addEventListener("change", updateVisibility);
   request.addEventListener("change", updateVisibility);
+  consent.addEventListener("change", updateVisibility);
   updateVisibility();
 
   form.addEventListener("submit", async event => {
@@ -49,27 +54,28 @@
       event.preventDefault();
       return;
     }
-    if (!isOutdoor() || !request.checked) return;
+    if (!isOutdoor() || !consent.checked) return;
     event.preventDefault();
+    next.value = standardNext;
+    form.querySelector('input[name="Registration ID"]')?.remove();
 
     const fields = Object.fromEntries(new FormData(form));
     const payload = {
-      program: "Track & Field — $225 registration",
+      program: outdoorOption.value,
       first_name: fields["Athlete first name"],
       last_name: fields["Athlete last name"],
       guardian_name: fields["Parent/Guardian"],
       email: fields.email,
       phone: fields.Phone,
       consent: consent.checked,
-      sibling_discount_requested: true
+      sibling_discount_requested: request.checked
     };
     const fingerprint = JSON.stringify(payload);
-    const payingDeposit = program.value === deposit.value;
     const controls = [program, request, consent, submit];
 
     busy = true;
     for (const field of controls) field.disabled = true;
-    status.textContent = "Saving your sibling discount request…";
+    status.textContent = "Saving your private registration reference…";
     try {
       if (fingerprint !== lastRequest) {
         submissionKey = crypto.randomUUID();
@@ -89,15 +95,14 @@
       }
 
       setReference(reference);
-      if (payingDeposit) {
-        const destination = new URL("/registration.html#track-payments", checkoutOrigin);
-        destination.search = new URLSearchParams({registration_id: reference, fee: "hold"});
+      if (!payload.sibling_discount_requested) {
+        const destination = new URL("/registration.html#track-payments", window.location.origin);
+        destination.search = new URLSearchParams({registration_id: reference, fee: "full"});
         next.value = destination.href;
       }
       status.textContent = "Request saved. Continuing to the form confirmation…";
     } catch {
       // Keep the existing email intake available when the private roster is unreachable.
-      next.value = standardNext;
       status.textContent = "Continuing to the registration confirmation. Staff will review your request by email.";
     }
     for (const field of controls.slice(0, -1)) field.disabled = false;

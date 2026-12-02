@@ -73,7 +73,7 @@ The 7v7 homepage program card and 7v7 hero both display `assets/underdog-mentali
 
 
 ## 2027 Track & Field fees
-- Outdoor track is $275 per athlete, including a $50 deposit applied to the total.
+- Outdoor track registration is a $275 flat rate per athlete.
 - A coach follows up with payment details after the family requests enrollment.
 - Team store purchases are separate.
 
