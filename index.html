@@ -284,7 +284,7 @@
       width:min(72vw,420px,72dvh);
       transform-style:preserve-3d;
       -webkit-transform-style:preserve-3d;
-      animation:fsng-lion-reveal 1.2s cubic-bezier(.22,.68,.25,1) both;
+      animation:fsng-lion-reveal 3.54s cubic-bezier(.22,.68,.25,1) both;
       will-change:transform,opacity;
     }
     #fsng-video-intro .fsng-lion-3d::before,
@@ -305,7 +305,7 @@
       display:block; width:100%; height:auto; object-fit:contain;
       position:relative;
       transform:translateZ(0);
-      animation:fsng-lion-light 1.2s ease-out both;
+      animation:fsng-lion-light 3.54s ease-out both;
     }
     #fsng-video-intro.fsng-intro-hide {opacity:0;visibility:hidden;pointer-events:none}
     @keyframes fsng-lion-reveal {
@@ -545,7 +545,8 @@
       if (location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         finish();
       } else {
-        window.setTimeout(finish,1200);
+        // Hold the intro for 3.54 seconds, then fade for 0.46 seconds.
+        window.setTimeout(finish,3540);
       }
       window.addEventListener('pageshow',function(event){if(event.persisted)finish();});
     })();
