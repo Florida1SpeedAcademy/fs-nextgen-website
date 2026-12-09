@@ -29,7 +29,8 @@
 .football-hero{background:radial-gradient(ellipse at 80% 50%,#acff1724,transparent 48%),linear-gradient(130deg,#081323,#091b2b 70%,#06131d);}
 .football-photo.football-logo-hero{display:flex;align-items:center;justify-content:center;min-height:470px;max-height:none;overflow:visible;background:radial-gradient(circle,#a7ff181b 0%,#13292811 44%,transparent 70%);}
 .football-photo.football-logo-hero::after{display:none;}
-.football-photo.football-logo-hero img{display:block;width:min(100%,510px);height:auto;max-height:520px;object-fit:contain;object-position:center;padding:18px;filter:drop-shadow(0 12px 35px #0009);}
+.football-photo.football-logo-hero img[hidden]{display:none;}
+.football-photo.football-logo-hero img{mix-blend-mode:lighten;display:block;width:min(100%,510px);height:auto;max-height:520px;object-fit:contain;object-position:center;padding:18px;}
 @media(max-width:900px){.program-media.football-logo-media img{padding:9px 12px;}}
 @media(max-width:650px){.football-photo.football-logo-hero{min-height:295px;max-height:390px;overflow:hidden}.football-photo.football-logo-hero img{width:min(89vw,325px);max-height:320px;padding:10px}.program-media.football-logo-media img{padding:9px 20px;}}
 
