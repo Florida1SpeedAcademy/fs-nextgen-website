@@ -383,6 +383,81 @@
       #academy .academy-grid {grid-template-columns:1fr;}
     }
   </style>
+  <style id="fsng-responsive-navigation">
+    /* Give the event announcement its own row; reserve the second for navigation. */
+    .site-header .navigation {
+      display:grid !important;
+      grid-template-columns:auto minmax(0,1fr);
+      grid-template-rows:34px minmax(56px,auto);
+      align-items:center !important;
+      column-gap:24px !important;
+      row-gap:0 !important;
+      min-height:90px;
+      padding-block:0 !important;
+    }
+    .site-header #fsng-upcoming-ticker {
+      grid-column:1 / -1;
+      grid-row:1;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      width:100% !important;
+      min-width:0 !important;
+      max-width:none !important;
+      height:34px;
+      margin:0 !important;
+      padding:0 4px;
+      border:0;
+      border-bottom:1px solid rgba(255,226,0,.42);
+      overflow:hidden;
+    }
+    .site-header .fsng-ticker-kicker {display:inline-block !important;}
+    .site-header .fsng-ticker-window {min-width:0; height:auto;}
+    .site-header .fsng-ticker-track {min-width:200%;}
+    .site-header .fsng-ticker-set {flex:1 0 auto;}
+    .site-header .gse-header-mark {grid-column:1;grid-row:2;}
+    .site-header #navigation {
+      grid-column:2;
+      grid-row:2;
+      justify-content:flex-end;
+      gap:clamp(12px,1.6vw,26px);
+      min-width:0;
+    }
+    .site-header #navigation > a {
+      white-space:nowrap;
+      flex-shrink:0;
+      font-size:14px;
+      line-height:1.25;
+      min-height:44px;
+      display:flex;
+      align-items:center;
+    }
+    .site-header #navigation > a:last-child {
+      background:#FFE200;
+      color:#141820;
+      padding:0 14px;
+      font-weight:750;
+      border-radius:2px;
+    }
+    @media(max-width:900px) {
+      .site-header .navigation {column-gap:12px !important;}
+      .site-header .menu-button {
+        grid-column:2;grid-row:2;justify-self:end;
+        margin:0;white-space:nowrap;
+      }
+      .site-header #navigation {gap:4px;justify-content:flex-start;}
+      .site-header #navigation > a {padding-inline:12px;}
+      .site-header #navigation.is-open {
+        max-height:calc(100vh - 90px);
+        max-height:calc(100dvh - 90px);
+        overflow-y:auto;
+      }
+    }
+    @media(max-width:600px) {
+      .site-header .navigation {grid-template-rows:34px minmax(56px,auto);}
+      .site-header .fsng-ticker-set {gap:18px;padding-right:18px;}
+    }
+  </style>
 </head>
 <body>
   <div id="fsng-video-intro" aria-label="FS NextGen lion intro" role="status">
@@ -394,9 +469,6 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap navigation">
-      <a class="gse-header-mark" href="index.html" aria-label="GSE — Grit, Swag, Effort. Home">
-        <span class="gse-g" aria-hidden="true">G</span><span class="gse-s" aria-hidden="true">S</span><span class="gse-e" aria-hidden="true">E</span>
-      </a>
       <div id="fsng-upcoming-ticker" class="fsng-upcoming-ticker" role="region" aria-label="Upcoming FS NextGen events">
         <span class="fsng-ticker-kicker" aria-hidden="true">UP NEXT</span>
         <div class="fsng-ticker-window">
@@ -416,15 +488,18 @@
           </div>
         </div>
       </div>
+      <a class="gse-header-mark" href="index.html" aria-label="GSE — Grit, Swag, Effort. Home">
+        <span class="gse-g" aria-hidden="true">G</span><span class="gse-s" aria-hidden="true">S</span><span class="gse-e" aria-hidden="true">E</span>
+      </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#programs">Our programs</a>
-        <a href="#season">Practice Schedule</a>
-        <a href="#academy">Meet the Coaches</a>
-        <a href="gallery.html">Photo Gallery</a>
-        <a href="#questions">Parent questions</a>
-        <a href="practice-attendance.html">Practice Sign-In</a>
-        <a href="registration.html?program=track#signup">Enrollment</a>
+        <a href="#programs">Programs</a>
+        <a href="#season">Schedule</a>
+        <a href="#academy">Coaches</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="#questions">FAQ</a>
+        <a href="practice-attendance.html">Sign In</a>
+        <a href="registration.html?program=track#signup">Enroll</a>
       </nav>
     </div>
   </header>
